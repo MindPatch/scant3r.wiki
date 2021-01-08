@@ -1,7 +1,6 @@
 | Module              | Description                   |
 | :-------------    | :-------------                |
 | **lorsrf** | Bruteforcing on Hidden parameters to find SSRF vulnerability |
-| **headers** | inject **SSTI - XSS - RCE - SQLI** payloads in HTTP Headers |
 | **hostping** | get live domains|
 | **hostinj** | Host Header injection |
 | **paths** | dirbrute forcing|

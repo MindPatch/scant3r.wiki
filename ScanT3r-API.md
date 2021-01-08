@@ -1,4 +1,3 @@
-## ScanT3r API
 
 ### run
 * Normal

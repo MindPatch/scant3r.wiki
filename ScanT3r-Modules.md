@@ -161,7 +161,7 @@ us.en.kb.sony.com 160.33.196.15
 [!] URLS : 1
 [!] host : None
 
-[+] Found :> http://test.com/ruby/
+[+] Found :> http://test.com/ruby/ | Accept: ../../../../etc/passwd{{
 ```
 
 

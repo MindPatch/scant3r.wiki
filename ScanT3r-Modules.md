@@ -5,7 +5,7 @@
 | **hostinj** | Host Header injection |
 | **paths** | dirbrute forcing|
 | **reflect** | find reflected parameters|
-| **accept** | scans website from CVE-2019-5418 | 
+| **headers** | Scan headers | 
 | **neon** | scans admin panel from CVE-2019-20141 |
 
 ***

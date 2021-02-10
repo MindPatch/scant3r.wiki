@@ -10,3 +10,5 @@ Host: myhost:2020
 User-Agent: curl/7.68.0
 Accept: */*
 ```
+
+![](/images/ssrf.gif)

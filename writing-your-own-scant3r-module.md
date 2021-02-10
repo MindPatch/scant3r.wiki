@@ -192,7 +192,7 @@ def NEON_CVE(url):
 * Custom Payloads
 ```python3
 from libs import NewRequest as nq
-
+from core import good,bad
 # payload: match
 payloads = {
    'for{{2*2}}test':'for4test',

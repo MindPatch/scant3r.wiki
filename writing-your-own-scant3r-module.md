@@ -14,14 +14,18 @@ and save it in `modules/active/yourmodulename.py`
 >> 
 what is opts argument .?
 * opts = all scant3r options
+
+
 ```python
+$ echo http://127.0.0.1:5000/ | ./scant3r.py -R -m example -w 100
+
 {'proxy': None,
    'cookie': None,
    'timeout': 10,
    'Headers': {},
    'list': None,
-   'random-agent': False,
-   'threads': 20,
+   'random-agent': True,
+   'threads': 100,
    'module': ['example'],
    'url': 'http://127.0.0.1:5000/',
    'host': None}

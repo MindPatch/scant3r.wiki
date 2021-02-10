@@ -76,8 +76,8 @@ to fetch option just add `opts['OPTION']` for example `opts['url']`
 
 ## you can use post_data function with Post and Put Methods
 
-nq.Post('http://testphp.vulnweb.com/search.php',post_data('test=query'))
-nq.Put('http://testphp.vulnweb.com/search.php',post_data('test=query'))
+>> nq.Post('http://testphp.vulnweb.com/search.php',post_data('test=query'))
+>> nq.Put('http://testphp.vulnweb.com/search.php',post_data('test=query'))
 ```
 ##### extractHeaders
 ```python
@@ -185,4 +185,31 @@ def NEON_CVE(url):
   
 ```
 
+* Custom Payloads
+```python3
+from libs import NewRequest as nq
+
+# payload: match
+payloads = {
+   'for{{2*2}}test':'for4test',
+   'phpinfo()':'PHP Version'
+}
+def inject(host):
+    try:
+         for payload,match in payloads.items():
+            for parameter in host.split('?')[1].split('&'):
+               new_host = host.replace(parameter,parameter+payload)
+               r = nq.Get(new_host)
+               if r != 0:
+                  if re.findall(match,r.content.decode()):
+                      print(f'{good} Found :> {payload}|{match}')
+     except Exception as e:
+         print(f'{bad} e')
+
+
+
+def main(opts):
+    inject(opts['url'])
+
+```
 Thanks

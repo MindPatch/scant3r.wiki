@@ -82,20 +82,31 @@ to fetch option just add `opts['OPTION']` for example `opts['url']`
 
 >> nq.Post('http://testphp.vulnweb.com/search.php',post_data('test=query'))
 >> nq.Put('http://testphp.vulnweb.com/search.php',post_data('test=query'))
+
+## add request body without regulation
+
+>> nq.Post('http://testphp.vulnweb.com/search.php','\t\n\t\nX:\n\tGET / HTTP/1.1\nHost: php.net\nUser-agent: fff\n')
+>> nq.Put('http://testphp.vulnweb.com/search.php','\t\n\t\nX:\n\tGET / HTTP/1.1\nHost: php.net\nUser-agent: fff\n')
 ```
 ##### extractHeaders
 ```python
 >> from libs import extractHeaders
+>> headers = '''
+Auth: c2NhbnQzcgo=
+Host: knassar702.github.io
+'''
 >> extractHeaders('Auth: c2NhbnQzcgo=')
-{'Auth': 'c2NhbnQzcgo='}
+{'Auth': 'c2NhbnQzcgo=',"Host":"knassar702.github.io"}
 ```
 ##### urlencoder
 ```python
 >> from libs import urlencoder
 >> urlencoder('<',1)
 %3c
+%3c <
 >> urlencoder('<',2)
 %25%33%63
+# %25%33%63 > %3c > <
 ```
 #### insertAfter
 ```python
@@ -216,4 +227,5 @@ def main(opts):
     inject(opts['url'])
 
 ```
+
 Thanks

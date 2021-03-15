@@ -6,6 +6,11 @@ echo yourtarget.com | ./scant3r.py -m module,module2
 * xss scan (add your xssht host via -b option)
 ```bash
 $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -m xss
+
+[XSS] Found :> http://testphp.vulnweb.com/search.php
+	[!] Method: POST
+	[!] Params: test=query&searchFor=1">ScanT3r<svg/onload=confirm(/ScanT3r/)>web"&goButton=go
+
 ```
 * scan headers with custom payloads and blind xss
 add your custom payloads in: `/modules/injheaders/payloads.yaml`

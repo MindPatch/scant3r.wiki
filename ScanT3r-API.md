@@ -8,7 +8,7 @@ $ python3 scant3r.py -a
 * Docker ![DOCKER](https://img.icons8.com/color/48/000000/docker.png)
 ```bash
 $ docker build -t scant3r https://github.com/knassar702/scant3r.git
-$ docker run --rm -d -p 6040:6040 --name scant3r -it scant3r
+$ docker run --rm -d -p 6030:6030 --name scant3r -it scant3r
 ```
 ### API Configuration file
 * `core/api/conf.yaml`

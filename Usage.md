@@ -1,15 +1,22 @@
-* normal scan
+* Normal
 ```bash
-$ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py 
+echo yourtarget.com | ./scant3r.py -m module,module2
+```
+
+* xss scan (add your xssht host via -b option)
+```bash
+$ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -m xss
+```
+* scan headers with custom payloads and blind xss
+add your custom payloads in: `/modules/injheaders/payloads.yaml`
+add your custom headers in: `/modules/injheaders/headers.yaml`
+  
+```bash
+$ cat yourtargets.txt | ./scant3r.py -m injheaders -b yourxssht.xss.ht
 ```
 
 ***
 
-* add module
-```bash
-$ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -m headers
-# note : use -S if you need to use scanner after use modules
-```
 * random User-agents
 ```bash
 $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -R
@@ -26,13 +33,9 @@ $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go
 ```bash
 $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -w 50
 ```
-* add http/https proxy
+* add proxy
 ```bash
 $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -p http://localhost:8080
-```
-* add cookies
-```bash
-$ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -c 'login=test%2Ftest'
 ```
 * follow redirects
 ```bash

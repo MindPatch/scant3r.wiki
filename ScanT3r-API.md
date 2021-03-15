@@ -4,6 +4,11 @@
 ```bash
 $ python3 scant3r.py -a
 ```
+you can connection options with API
+
+```bash
+$ python3 scant3r.py -a -p http://localhost:8080 -H 'Cookies: admin=True'
+```
 
 * Docker ![DOCKER](https://img.icons8.com/color/48/000000/docker.png)
 ```bash

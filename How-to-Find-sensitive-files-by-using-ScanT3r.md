@@ -7,13 +7,11 @@
 # match type: string > match in response body
 # match type: int > match status code
 
-'/phpinfo.php':'PHP Version'
-'/PI.php':'PHP Version'
-'/+CSCOT+/translation-table?type=mst&textdomain=/%2bCSCOE%2b/portal_inc.lua&default-language&lang=../':'dofile("'
-'/pluto/portal':'<title>Pluto Portal</title>'
-'/upload.php':'upload'
-'/admin.php.bak':200
-#
+"/phpinfo.php": "PHP Version"
+"/PI.php": "PHP Version"
+'/+CSCOT+/translation-table?type=mst&textdomain=/%2bCSCOE%2b/portal_inc.lua&default-language&lang=../': dofile("
+'/pluto/portal': '<title>Pluto Portal</title>'
+
 ```
 
 ```bash

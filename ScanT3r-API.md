@@ -25,7 +25,7 @@ $ docker run --rm -d -p 6030:6030 --name scant3r -it scant3r
 scant3r load all `api.py` files from `/modules/MODULE/api.py` , so you can call your module from api by id of your module (you can find all modules id in home page)
 
 ```bash
-$ curl -X POST --data-urlencode "url=https://yourtarget.com/path?parameter=test" http://localhost:6030
+$ curl -X POST --data-urlencode "url=https://yourtarget.com/path?parameter=test" http://localhost:6030/scan/{scanid}
 ```
 
 #### Example:

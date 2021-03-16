@@ -78,11 +78,11 @@ args.py load all options from `core/settings/opts.yaml` file
 }
 ```
 #### http
-you don't need to import http module just add r argument in your main function
+you don't need to import http module just add `r` argument in your main function
 ```python
 from core.libs import extractHeaders
-# send : send http request with your options
-# custom : send http request with your options
+# send : send http request with scant3r options (-H -p etc ..)
+# custom : send http request with your options (function parameters)
 def main(opts,r):
    req = r.send('GET','https://httpbin.org/get')
    # req = r.custom('POST','http://httpbin.org/post',headers=extractHeaders('test: hello'),body='test=1444')

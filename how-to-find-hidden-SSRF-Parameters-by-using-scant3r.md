@@ -11,4 +11,4 @@ User-Agent: curl/7.68.0
 Accept: */*
 ```
 
-![](https://raw.githubusercontent.com/knassar702/scant3r/master/images/ssrf.gif)
+![](https://raw.githubusercontent.com/knassar702/scant3r/master/.src/ssrf.gif)

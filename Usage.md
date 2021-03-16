@@ -30,6 +30,10 @@ $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go
 ```bash
 $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -H "Auth: U2NhblQzcgo=\nNew: True"
 ```
+* check the target with theses methods
+```bash
+$ echo 'http://python.org' | ./scant3r.py -y GET,POST,PUT -m xss,injheaders
+```
 * add timeout
 ```bash
 $ echo "http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go" | python3 scant3r.py -t 1000

@@ -17,7 +17,35 @@ myoption:
 auth:
   - option: '-o'
   - type: string
+  - action: 'store'
   - help: add auth header
   - default: ''
-  - exec: self.auth = extractHeaders(self.auth)
+  - exec: 'self.auth = extractHeaders(self.auth)'
+```
+
+```$ ./scant3r.py -h 
+
+Options:
+  -h | show help menu and exit
+  -o | add auth header
+   ... | ...
+
+```
+
+run it 
+```$ ./scant3r.py -o 'man: LOL' -m test
+
+   ____              __  ____
+  / __/______ ____  / /_|_  /____
+ _\ \/ __/ _ `/ _ \/ __//_ </ __/
+/___/\__/\_,_/_//_/\__/____/_/
+
+
+[!] Coded by : Khaled Nassar @knassar702
+[!] Version : 0.7#Beta
+    	
+Modules Loaded :> 1
+Hello , for testing 
+
+Your Options:  {'urls': ['http://google.com'],'auth': {'man': 'LOL'},.....]
 ```

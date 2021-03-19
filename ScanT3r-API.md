@@ -19,8 +19,13 @@ $ docker run --rm -d -p 6030:6030 --name scant3r -it scant3r
 * `core/api/conf.yaml`
 
 ### API Endpoints
-* /scan/{scanid}
-* parameter: `url`
+#### Scanning
+   * Endpoint: /scan/{scanid}
+   * Method: POST
+   * parameter: `url`
+#### Get output
+   * Endpoint: /get/{scanid}
+   * Method: GET
 
 scant3r load all `api.py` files from `/modules/MODULE/api.py` , so you can call your module from api by id of your module (you can find all modules id in home page)
 
@@ -31,24 +36,23 @@ $ curl -X POST --data-urlencode "url=https://yourtarget.com/path?parameter=test"
 #### Example:
 * XSS
 ```bash
-$ curl -X POST --data-urlencode "url=http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go"  http://0.0.0.0:6030/scan/1 -vv
+$ curl -X POST --data-urlencode "url=http://testphp.vulnweb.com/search.php?test=query&searchFor=1&goButton=go"  http://0.0.0.0:6030/scan/0
+{"Error":null}
+```
+get output
+```bash
+$ curl http://0.0.0.0:6030/get/0 -sk | jq
 
-< HTTP/1.0 200 OK
-< Content-Type: application/json
-< Content-Length: 235
-< Server: Werkzeug/1.0.1 Python/3.8.5
-< Date: Mon, 15 Mar 2021 23:30:00 GMT
-< 
-
-{
-  "Results": [
+➜ khaled@ourpc  ~/myprojects/scant3r git:(master) ✗ curl http://0.0.0.0:6030/get/0 -sk| jq
+[
+  [
     {
-      "Bug": "XSS", 
-      "method": "POST", 
-      "params": "test=query&searchFor=1\">ScanT3r<svg/onload=confirm(/ScanT3r/)>web\"&goButton=go", 
+      "Bug": "XSS",
+      "method": "POST",
+      "params": "test=query&searchFor=1\">ScanT3r<svg/onload=confirm(/ScanT3r/)>web\"&goButton=go",
       "url": "http://testphp.vulnweb.com/search.php"
     }
   ]
-}
+]
 
 ```

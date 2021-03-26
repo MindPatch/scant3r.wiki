@@ -1,4 +1,5 @@
 hello , scant3r loads all options from `core/settings/opts.yaml` file
+so add your options to opts.yaml file , like that
 
 ```yaml
 myoption:

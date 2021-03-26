@@ -119,8 +119,35 @@ http://site.com/?msg=<svg/onload=alert(1)>
 
 #### Colors
 ```python
->> from core.libs import green,good
->> print(f'{good} Yes')
+>> from core.libs import dump_colors
+>> 
+>> dump_colors()
+{
+   "red":"\\x1b[31m",
+   "rest":"\\x1b[0m",
+   "black":"\\x1b[30m",
+   "green":"\\x1b[32m",
+   "yellow":"\\x1b[33m",
+   "blue":"\\x1b[34m",
+   "magenta":"\\x1b[35m",
+   "cyan":"\\x1b[36m",
+   "white":"\\x1b[37m",
+   "bblack":"\\x1b[30;1m",
+   "bred":"\\x1b[31;1m",
+   "bgreen":"\\x1b[32;1m",
+   "byellow":"\\x1b[33;1m",
+   "bblue":"\\x1b[34;1m",
+   "bmagenta":"\\x1b[35;1m",
+   "bcyan":"\\x1b[36;1m",
+   "bwhite":"\\x1b[37;1m",
+   "Bblack":"\\x1b[40m",
+   "Bred":"\\x1b[41m",
+   "Bgreen":"\\x1b[42m",
+   "Byellow":"\\x1b[43m",
+   "Bblue":"\\x1b[44m"
+}
+
+>>> >>> print(f"{dump_colors()['good']} Yes")
 [+] Yes
 ```
 

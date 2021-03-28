@@ -50,6 +50,9 @@ to fetch option just add `opts['OPTION']` for example `opts['url']`
 | alert_bug | bug alert | alert_bug('XSS',http,payload='<xss>',bruhh='yes')
 | insert_to_params_urls | add a string to url parameters | `insert_to_params_urls('http://google.com/?test=1&hi=vv','scant3r')` > `['http://google.com/?test=1scant3r&hi=vv','http://google.com/?test=1&hi=vvscant3r']`| 
 | insert_to_params | add parameters to url |`insert_to_params('http://php.net/?test=1','man=1') > http://php.net/?test=1&hi=3` |
+| dump_request | dump http request | `dump_request(r) # r = requests module`
+| dump_response | dump http response | `dump_response(r) # r = requests module`
+
 
 
 ***

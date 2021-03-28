@@ -48,6 +48,7 @@ to fetch option just add `opts['OPTION']` for example `opts['url']`
 | remove_dups | remove duplicated items from the list | `remove_dups(['test','test']) > ['test']`| 
 | dump_params | dump all parameters in your url| `dump_params('http://google.com/?test=1&hmm=2') > 'test=1&hmm=2'`|
 | add_path | add path to your url | `add_path('http://google.com/','/hackerman') > http://google.com/hackerman` |
+| alert_bug | bug alert | alert_bug('XSS',http,payload='<xss>',bruhh='yes')
 | insert_to_params_urls | add a string to url parameters | `insert_to_params_urls('http://google.com/?test=1&hi=vv','scant3r')` > `['http://google.com/?test=1scant3r&hi=vv','http://google.com/?test=1&hi=vvscant3r']`| 
 | insert_to_params | add parameters to url |`insert_to_params('http://php.net/?test=1','man=1') > http://php.net/?test=1&hi=3` |
 

@@ -5,15 +5,14 @@ when writing your own python script, you need to learn to adjust threading,optio
 ### Steps:
 * write main funcation with opts argument:D
 ```python
-def main(opts):
+def main(opts,http):
    print(opts)
 ```
 and save it in `modules/example/__init__.py`
 
 >> 
-what is opts argument .?
 * opts = all scant3r options
-
+* http = scan http module with user configuration
 
 ```python
 $ echo http://127.0.0.1:5000/ | ./scant3r.py -R -m example -w 100

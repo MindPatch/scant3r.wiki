@@ -5,7 +5,7 @@ so add your options to opts.yaml file , like that
 myoption:
     - option: '-j'
     - type: 'string' # int > integer | false > this option doesn't require data
-    - action: 'store' # store > store data | store_true > if the option in command line | option value = True
+    - save_content: True | option value = True
     - help: "add custom option" # about option
     - default: '{}' # default value of option argument
 # all options in class so to store your option in opts ,write what you want do with the argument
@@ -18,7 +18,7 @@ myoption:
 auth:
   - option: '-o'
   - type: string
-  - action: 'store'
+  - save_content: True
   - help: add auth header
   - default: ''
   - exec: 'self.auth = extractHeaders(self.auth)'

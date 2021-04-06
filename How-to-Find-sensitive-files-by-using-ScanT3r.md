@@ -1,7 +1,11 @@
+if you want to find intersting endpoints , you can use `paths` module for that
 
-## Steps:
-* open `scant3r/modules/paths/payloads.yaml`
-* add your file and match
+## Configure:
+* path : `scant3r/modules/paths/payloads.yaml`
+```yaml
+# ENDPOINT: MATCH
+if your match value type == string that's mean find the match in response body , if match value type == integer that's mean match on response status
+```
 ```yaml
 # /PATH : MATCH
 # match type: string > match in response body
@@ -27,5 +31,5 @@ $ cat subdomains.txt | python3 scant3r.py -m paths -w 100 -R
 [!] Version : 0.7#Beta
     	
 
-[+] Found :> http://████████/admin.php.bak
+[+] Found :> http://████████/+CSCOT+/translation-table?type=mst&textdomain=/%2bCSCOE%2b/portal_inc.lua&default-language&lang=../
 ```

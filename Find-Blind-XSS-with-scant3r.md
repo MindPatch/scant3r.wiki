@@ -1,3 +1,5 @@
+To find blind XSS vulnerability you need to inject your payload to `headers/parameters name & values` so scant3r support
+
 ## Parameters
 ```
 $ cat urls.txt | ./scant3r.py -m xss -b yourxssht.xss.ht

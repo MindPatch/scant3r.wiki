@@ -1,6 +1,9 @@
 hello , scant3r loads all options from `core/settings/opts.yaml` file
 so add your options to opts.yaml file , like that
 
+
+![opts screenshot](https://github.com/knassar702/scant3r/blob/master/.src/opts.png)
+
 ```yaml
 myoption:
     - option: '-j'
@@ -12,7 +15,8 @@ myoption:
     - exec: 'self.myoption = opts.myoption'
 ```
 
-### add AUTH Option
+### Why .?
+if your module need more options , for example auth option 
 
 ```yaml
 auth:
@@ -21,8 +25,22 @@ auth:
   - save_content: True
   - help: add auth header
   - default: ''
-  - exec: 'self.auth = extractHeaders(self.auth)'
+  - exec: 'self.auth = extractHeaders(opts.auth)'
 ```
+
+
+so let's describe this values
+
+```
+NAME:
+   - option: '-o' # command line option name
+   - type: string # your option value need to be string or integer
+   - save_content: # your option require a values | true = -o hello  > NAME = hello | false = -o hello > NAME = hello
+   - help: 'HELP' # option help message
+   - default: 'TEST' # Default option value
+   - exec: 'self.NAME = opts.NAME' # also you can add this values to functions 
+```
+
 
 ```$ ./scant3r.py -h 
 
@@ -33,7 +51,6 @@ Options:
 
 ```
 
-run it 
 ```$ ./scant3r.py -o 'man: LOL' -m test
 
    ____              __  ____

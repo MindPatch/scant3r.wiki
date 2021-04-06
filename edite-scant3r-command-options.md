@@ -51,7 +51,9 @@ Options:
 
 ```
 
-```$ ./scant3r.py -o 'man: LOL' -m test
+```
+
+$ ./scant3r.py -o 'man: LOL' -m test
 
    ____              __  ____
   / __/______ ____  / /_|_  /____

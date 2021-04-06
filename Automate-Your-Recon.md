@@ -1,5 +1,4 @@
-hello, while doing bug bounty hunting, you need to automate your work by running your recon tools from bash script
-but bash is not useful , you need to wait every domain to finish his work , in scant3r you can run multi-tools on more than one domain for make it faster
+while doing bug bounty hunting, you need to automate your work by running your recon tools from bash script but bash is not useful, you need to wait for every domain to finish his work, in scant3r you can run multi-tools on more than one domain for making it faster
 
 ### Steps:
 * add your tools in `modules/exec/conf.yaml`

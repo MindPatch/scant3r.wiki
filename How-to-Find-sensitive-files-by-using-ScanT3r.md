@@ -2,10 +2,8 @@ if you want to find intersting endpoints , you can use `paths` module for that
 
 ## Configure:
 * path : `scant3r/modules/paths/payloads.yaml`
-```yaml
-# ENDPOINT: MATCH
+
 if your match value type == string that's mean find the match in response body , if match value type == integer that's mean match on response status
-```
 ```yaml
 # /PATH : MATCH
 # match type: string > match in response body

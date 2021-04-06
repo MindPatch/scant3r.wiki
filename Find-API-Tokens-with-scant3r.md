@@ -1,3 +1,5 @@
+while doing bug bounty hunting you need to check static pages (HTML/CSS/JS) to find secrets values (API keys, ssh keys, etc ..)
+
 ```bash
 $ cat urls.txt | ./scant3r.py -m secrets
 
@@ -23,7 +25,7 @@ Connection: keep-alive
 
 ```
 
-all regexs list in `modules/secrets/__init__.py`
+all regexes list in `modules/secrets/__init__.py`
 
 ```python
 regexs = {

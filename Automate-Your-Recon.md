@@ -14,7 +14,7 @@ geturls:
     gau: gau
 
 # Process Name:
-    TOOL NAME: command
+#    TOOL NAME: command
 ```
 
 ### How can I pass my scant3r options to these tools .?

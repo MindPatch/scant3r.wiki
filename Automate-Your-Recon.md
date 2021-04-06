@@ -56,20 +56,11 @@ mx1.vulnweb.com
 gd2.vulnweb.com
 wsdtest2.vulnweb.com
 gd3.vulnweb.com
-testhtml3.vulnweb.com
-www.gd4.vulnweb.com
-testhtml4.vulnweb.com
-www.gd5.vulnweb.com
-testhtml5.vulnweb.com
-gd6.vulnweb.com
-alpha.vulnweb.com
-beta.vulnweb.com
-b.vulnweb.com
-kb.vulnweb.com
-pic.vulnweb.com
-id.vulnweb.com
-erqccz1e.vulnweb.com
-homepage.vulnweb.com
 testmetasploitable.vulnweb.com
+http://testphp.vulnweb.com/showimage.php?file=8
+http://testphp.vulnweb.com/showimage.php?file=8&size=160
+http://testphp.vulnweb.com/showimage.php?file=vuln8&size=160
+......
+......
 
 ```

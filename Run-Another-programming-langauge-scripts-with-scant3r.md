@@ -35,7 +35,6 @@ exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
 * run your script
 
 ```
-$#  cat urls.txt | ./scant3r.py -m test_go
 knassar702@OurPc:~/myprojects/scant3r(master⚡) » echo 'https://php.net' | ./scant3r.py -m test_go
 
    ____              __  ____

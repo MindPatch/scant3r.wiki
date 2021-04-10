@@ -36,16 +36,17 @@ exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
 
 ```
 $#  cat urls.txt | ./scant3r.py -m test_go
-knassar702@OurPc ☭:$ echo 'http://google.com' | ./scant3r.py -m test_go.go
-                          __ _____     
-   ______________ _____  / /|__  /_____
-  / ___/ ___/ __ `/ __ \/ __//_ </ ___/
- (__  ) /__/ /_/ / / / / /____/ / /    
-/____/\___/\__,_/_/ /_/\__/____/_/ 
+knassar702@OurPc:~/myprojects/scant3r(master⚡) » echo 'https://php.net' | ./scant3r.py -m test_go
+
+   ____              __  ____
+  / __/______ ____  / /_|_  /____
+ _\ \/ __/ _ `/ _ \/ __//_ </ __/
+/___/\__/\_,_/_//_/\__/____/_/
 
 [!] Coded by: Khaled Nassar @knassar702
 [!] Version: 0.7#Beta
 
-[/tmp/go-build2240686566/b001/exe/main http://google.com]
+[test_go] >>> |
+  output: [/tmp/go-build2110072685/b001/exe/main https://php.net -d php.net -t 10]
 
 ```

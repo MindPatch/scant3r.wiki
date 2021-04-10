@@ -28,12 +28,11 @@ exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
 ```
 
 ```
-
-```
 ├── test_go
 │   └── main.go
 |   └── run.yaml 
 ```
+
 ```
 * run your script
 

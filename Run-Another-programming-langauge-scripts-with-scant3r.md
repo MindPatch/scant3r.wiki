@@ -33,7 +33,6 @@ exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
 |   └── run.yaml 
 ```
 
-```
 * run your script
 
 ```

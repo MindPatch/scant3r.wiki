@@ -17,7 +17,7 @@ func main() {
 }
 ```
 
-* Create a folder for your script and name it to `main.{exteintion}`
+* Create a folder for your script 
 
 ```
 ├── test_go
@@ -25,11 +25,16 @@ func main() {
 
 ```
 
+* write `run.yaml` file and add what the command of your module
+
+```yaml
+# SCPATH = modules/MODULE_NAME/
+exec: echo {url} | go run ./$SCPATH/main.go
+```
 * run your script
 
 ```
-$#  cat urls.txt | ./scant3r.py -m test_go.EXT
-
+$#  cat urls.txt | ./scant3r.py -m test_go
 knassar702@OurPc ☭:$ echo 'http://google.com' | ./scant3r.py -m test_go.go
                           __ _____     
    ______________ _____  / /|__  /_____

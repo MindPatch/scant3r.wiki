@@ -19,18 +19,21 @@ func main() {
 
 * Create a folder for your script 
 
-```
-├── test_go
-│   └── main.go
-
-```
-
 * write `run.yaml` file and add what the command of your module
 
 ```yaml
 # SCPATH = modules/MODULE_NAME/
 
 exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
+```
+
+```
+
+```
+├── test_go
+│   └── main.go
+|   └── run.yaml 
+```
 ```
 * run your script
 

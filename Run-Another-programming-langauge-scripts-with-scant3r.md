@@ -29,7 +29,8 @@ func main() {
 
 ```yaml
 # SCPATH = modules/MODULE_NAME/
-exec: echo {url} | go run ./$SCPATH/main.go
+
+exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
 ```
 * run your script
 
@@ -46,21 +47,5 @@ knassar702@OurPc ☭:$ echo 'http://google.com' | ./scant3r.py -m test_go.go
 [!] Version: 0.7#Beta
 
 [/tmp/go-build2240686566/b001/exe/main http://google.com]
-```
-
-also you can run bash/php/nodejs etc ...
-by `core/settings/lang.yaml`
-
-
-```yaml
-php: php $MODULE {domain}
-js: node $MODULE
-go: echo {url} | go run $MODULE
-sh: echo {url} | sh $MODULE
-
-# extension : compiler run $MODULE -t {timeout} -d {domain}
 
 ```
-put scant3r options name between {}
-`$MODULE` = module name
-

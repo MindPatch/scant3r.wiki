@@ -24,7 +24,7 @@ func main() {
 ```yaml
 # SCPATH = modules/MODULE_NAME/
 
-exec: echo {url} | go run ./$SCPATH/main.go -t {timeout} -d {domain}
+exec: echo {url} | go run $SCPATH/main.go -t {timeout} -d {domain}
 ```
 
 ```

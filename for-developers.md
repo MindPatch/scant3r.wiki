@@ -15,3 +15,51 @@ this a quike describa about file & functions job
 
 
 here about how to write your own scant3r module https://github.com/knassar702/scant3r/wiki/writing-your-own-scant3r-module
+
+
+## Configs
+* `conf/opts.yaml` - all scant3r options
+for add more options for scant3r
+```yaml
+option_name:
+  - option: 
+    - '-u'
+    - '--ui-test'
+  - type: int # type
+  - default: 0 # default value 
+  - save_content: true # save the input or not ?
+  - help: 'help out for --ui-test man'
+  - exec: "dict_args['delay'] = int(value)" # the code will be executed , make sure to `add dict_args['delay'] = the value` , user input will saved in value var
+```
+
+* `conf/content_types.yaml` - content type support for scant3r (works with -c option) eg: -c json # > applications/json
+for add your content type just open the file and pass your data like this
+
+```yaml
+#content_type:
+#   - header_value
+txt:
+   - plain/text
+
+```
+you can user it with scant3r by -c option `$ ./scant3r.py -c txt,json` # now use both json and txt content-types 
+
+* `conf/help.yaml` - help menu
+so simple
+```yaml
+section:
+   - content: |
+      bla bla
+
+* `conf/api.yaml` - api options : (host,token,limits,port etc..)
+
+```yaml
+host: '0.0.0.0' # host
+debug: false # debug mode ?
+port: 6030 # port 
+token: $RANDOM$ # $RANDOM$ = generate random value
+check_token: true # check for tokens parameter
+limits: # requests limit
+  - 200 per day
+  - 50 per hour
+```

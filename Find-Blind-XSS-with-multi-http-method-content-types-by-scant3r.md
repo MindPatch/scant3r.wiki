@@ -21,5 +21,5 @@ $ cat urls.txt | ./scant3r.py -m injheaders -b yourxssht.xss.ht
 * inject (b)xss in `[ parameters value & name , headers`
 
 ```bash
-$ cat urls.txt | ./scant3r.py -m xss,xss_param,injheaders -b example.xss.ht -w 100
+$ cat urls.txt | ./scant3r.py -m xss,xss_param,injheaders -b example.xss.ht -w 100 --content-types json,plane
 ```

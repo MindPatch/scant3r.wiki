@@ -47,6 +47,7 @@ so simple
 section:
    - content: |
       bla bla
+```
 
 * `conf/api.yaml` - api options : (host,token,limits,port etc..)
 
@@ -218,3 +219,28 @@ http://site.com/?msg=<svg/onload=alert(1)>
 [+] Yes
 ```
 
+
+### Modules example
+
+* here normal script
+```py
+import requests, sys
+
+
+def start():
+ url = sys.args[1] 
+ r = requests.get('http://google.com',cookies={'test':1},headers={'test':'vcv'}) # etc..
+ if 'google' in r.content.decode():
+    print('yes')
+```
+
+* in scant3r
+
+```py
+from core.libs import alert_bug
+
+def main(opts,http):
+   c = http.send(opts['url']) # cookies={'test':1},headers={'test':'vcv'}
+   if 'google' in c.text:
+     alert_bug('Google Check script',c,output='hello',test='more',more='more and more ') # save in log folder
+```

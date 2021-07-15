@@ -50,7 +50,7 @@ so simple
 section:
    - content: |
       bla bla
-
+```
 * `conf/api.yaml` - api options : (host,token,limits,port etc..)
 
 ```yaml

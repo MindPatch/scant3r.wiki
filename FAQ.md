@@ -1,4 +1,3 @@
-## FAQ
 
 * Scant3r support DOM XSS ?
 no current version of scant3r dose not support DOM XSS

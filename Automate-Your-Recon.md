@@ -85,3 +85,38 @@ http://testphp.vulnweb.com/showimage.php?file=vuln8&size=160
 ......
 
 ```
+
+
+
+
+### How it works
+
+1. load all tools from config file
+2. open new thread for every domain
+
+for example this my config file
+
+```yaml
+subenum:
+    sublist3r: sublist3r -d {domin}
+
+urls:
+    gau: echo {url} | gau
+```
+```
+New thread -> google.com
+    COMMANDS :>
+        RUN FIRST
+            $ sublist3r -d google.com
+        RUN Secound
+            $ echo http://google.com | gau
+
+New thread -> nokia.com
+    COMMANDS :>
+        RUN FIRST
+            $ sublist3r -d nokia.com
+        RUN Secound
+            $ echo http://nokia.com | gau
+
+RUN ALL THREADS
+```

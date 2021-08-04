@@ -1,4 +1,14 @@
-while doing bug bounty hunting you need to check static pages (HTML/CSS/JS) to find secrets values (API keys, ssh keys, etc ..)
+
+
+while doing bug bounty hunting you need to check for JS files to find secrets varibales (API keys, ssh keys, etc ..) 
+
+**why ?**
+
+because the developers sometimes forget to remove this api keys from there code after deploy the app for exampe (JWT for admin account , ETC .. )
+
+
+we've build a simple module called `secrets` for scan all urls for this attacks by simple regex list you can add/remove as you want
+
 
 ```bash
 $ cat urls.txt | ./scant3r.py -m secrets
@@ -9,7 +19,7 @@ $ cat urls.txt | ./scant3r.py -m secrets
 /___/\__/\_,_/_//_/\__/____/_/
 
 [!] Coded by: Khaled Nassar @knassar702
-[!] Version: 0.7#Beta
+[!] Version: 0.8#Beta
 
 [+] SECRET: http://127.0.0.1:5000/test
   Method: GET
@@ -25,36 +35,51 @@ Connection: keep-alive
 
 ```
 
-all regexes list in `modules/secrets/__init__.py`
 
-```python
-regexs = {
-            'google_api' : 'AIza[0-9A-Za-z-_]{35}',
-            'google_oauth' : 'ya29\.[0-9A-Za-z\-_]+',
-            'amazon_aws_access_key_id' : '([^A-Z0-9]|^)(AKIA|A3T|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{12,}',
-            'amazon_mws_auth_toke' : 'amzn\\.mws\\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',
-            'amazon_aws_url' : 's3\.amazonaws.com[/]+|[a-zA-Z0-9_-]*\.s3\.amazonaws.com',
-            'firebase_url' : '.firebaseio.com[/]+|[a-zA-Z0-9_-]*\.firebaseio.com',
-            'facebook_access_token' : 'EAACEdEose0cBA[0-9A-Za-z]+',
-            'authorization_bearer' : 'bearer\s*[a-zA-Z0-9_\-\.=:_\+\/]+',
-            'mailgun_api_key' : 'key-[0-9a-zA-Z]{32}',
-            'twilio_api_key' : 'SK[0-9a-fA-F]{32}',
-            'twilio_account_sid' : 'AC[a-zA-Z0-9_\-]{32}',
-            'paypal_braintree_access_token' : 'access_token\$production\$[0-9a-z]{16}\$[0-9a-f]{32}',
-            'square_oauth_secret' : 'sq0csp-[ 0-9A-Za-z\-_]{43}',
-            'square_access_token' : 'sqOatp-[0-9A-Za-z\-_]{22}',
-            'stripe_standard_api' : 'sk_live_[0-9a-zA-Z]{24}',
-            'stripe_restricted_api' : 'rk_live_[0-9a-zA-Z]{24}',
-            'github_access_token' : '[a-zA-Z0-9_-]*:[a-zA-Z0-9_\-]+@github\.com*',
-            'rsa_private_key' : '-----BEGIN RSA PRIVATE KEY-----',
-            'ssh_dsa_private_key' : '-----BEGIN DSA PRIVATE KEY-----',
-            'ssh_dc_private_key' : '-----BEGIN EC PRIVATE KEY-----',
-            'pgp_private_block' : '-----BEGIN PGP PRIVATE KEY BLOCK-----',
-            '!debug_page': "Application-Trace|var TRACEBACK|Routing Error|DEBUG\"? ?[=:] ?True|Caused by:|stack trace:|Microsoft .NET Framework|Traceback|[0-9]:in `|#!/us|WebApplicationException|java\\.lang\\.|phpinfo|swaggerUi|on line [0-9]|SQLSTATE",
-            'google_captcha' : '6L[0-9A-Za-z-_]{38}',
-            'authorization_api' : 'api[key|\s*]+[a-zA-Z0-9_\-]+',
-            'twilio_app_sid' : 'AP[a-zA-Z0-9_\-]{32}',
-            'authorization_basic' : 'basic\s*[a-zA-Z0-9=:_\+\/-]+',
-            'json_web_token' : 'ey[A-Za-z0-9_-]*\.[A-Za-z0-9._-]*|ey[A-Za-z0-9_\/+-]*\.[A-Za-z0-9._\/+-]*'
-        }
+
+#### Examples
+
 ```
+# https://github.com/tomnomnom/waybackurls
+# https://github.com/lc/subjs
+
+$ waybackurls nokia.com | subjs | ./scant3r.py -m secrest
+```
+
+
+### How it works ? 
+
+1. send a simple http request by GET method 
+2. try to find double/single qoutes from http response (eg: var name="Khaled")
+3. matching with regex list and http response
+4. display the matches cases
+
+
+**WEBSITE Siad:** 
+
+```
+<script>
+const this_me = "Привет"
+</script>
+```
+
+**secrets Siad:** Hello i've found this `"Привет"`, I will match with my regex list
+
+**secrets Siad:** Hmmm i cant find any match , ! ignore !
+
+**NEW WEBSITE:**
+```
+<script>
+const key = "810248214218491284091841209"
+<script>
+```
+**secrets Said:** i've found this `81024821421849128409184120` , I will match with my regex list
+
+**secrets Said:** YEAH i've found this match with JWT KEY :D
+
+
+
+
+
+### Module like this ?
+`cve` module has something like secrest but with YAML Template

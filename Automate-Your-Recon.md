@@ -1,11 +1,15 @@
-while doing bug bounty hunting, you need to automate your work by running your recon tools from bash script but bash is not useful, you need to wait for every domain to finish his work, in scant3r you can run multi-tools on more than one domain for making it faster
+while doing bug bounty hunting, you need to automate your work by running your recon tools from bash script but bash is not useful if you need many tasks like subdomains-enum and get urls etc .., you need to wait for every domain to finish his work, in scant3r you can run multi-tools on more than one domain for make recon proess faster by run `exec` module 
 
-### Steps:
+
+
+### How can i add my tools ?
 * add your tools in `modules/exec/conf.yaml`
-```yaml
 
+for eaxmple
+
+```yaml
 subdomain enum:
-    sublist3r: python3 ~/sublist3r.py -d 
+    sublist3r: python3 ~/sublist3r/sublist3r.py -d 
     subfinder: subfinder -d 
 
 geturls:
@@ -24,15 +28,33 @@ for example
 ```
 subdomain enum:
     assetfinder: assetfinder -subs-only {domain}
+    # eg : assetfinder -subs-only google.com
 geturls:
     waybackurls: waybackurls {url} -t {timeout}
+    # waybackurls https://nokia.com -t 10
+```
+#### how can i find scant3r options name ?
+from `conf/opts.yaml` or run scant3r test module
+
+```
+$ echo 'http://php.net' | ./scant3r.py -m test
+
+   ____              __  ____
+  / __/______ ____  / /_|_  /____
+ _\ \/ __/ _ `/ _ \/ __//_ </ __/
+/___/\__/\_,_/_//_/\__/____/_/
+
+[!] Coded by: Khaled Nassar @knassar702
+[!] Version: 0.8#Beta
+
+[INFO][2021-08-04,18:43:12] scant3r -> Load test Module
+[INFO][2021-08-04,18:43:12] scant3r -> Run modules.python.test
+{'urls': ['http://php.net'], 'headers': {}, 'cookies': {}, 'delay': 0, 'content_types': ['application/x-www-form-urlencoded', 'text/html'], 'methods': ['GET', 'POST'], 'modules': ['test'], 'one_scan': False, 'targetlist': False, 'genparam': False, 'proxy': {}, 'allow_redirects': False, 'blindxss': '', 'debug': False, 'host': '', 'random_agents': False, 'threads': 50, 'timeout': 10, 'url': 'http://php.net'}
+
 ```
 
 
-
-* Download your tools and add it 
-
-#### Run
+#### Run it
 
 ```
 $ cat domains.txt

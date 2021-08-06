@@ -1,59 +1,48 @@
-hello , scant3r loads all options from `core/settings/opts.yaml` file
-so add your options to opts.yaml file , like that
+
+you shloud to know scant3r loads all options from `conf/opts.yaml` file , but how ?
 
 
-![opts screenshot](https://github.com/knassar702/scant3r/blob/master/.src/opts.png)
-
-```yaml
-myoption:
-    - option: '-j'
-    - type: 'string' # int > integer | false > this option doesn't require data
-    - save_content: True | option value = True
-    - help: "add custom option" # about option
-    - default: '{}' # default value of option argument
-# all options in class so to store your option in opts ,write what you want do with the argument
-    - exec: 'self.myoption = opts.myoption'
+```
+option_name:
+    - option:
+        "-z" # short option arg
+        "--say-hello" # long option arg
+    - type: int # type of input
+    - help: "What this option do"
+    - default: 50 # default value if this option never called
+    - save_content: true # get the content of the args
+    - exec: 'dict_args["option_name"] = value' # value = the value of option
 ```
 
-### Why .?
+
+### Why ?
 if your module need more options , for example auth option 
 
 ```yaml
 auth:
-  - option: '-o'
+  - option: 
+        - '-a'
+        - '--auth-option'
   - type: string
-  - save_content: True
-  - help: add auth header
+  - save_content: true
+  - help: Add auth header
   - default: ''
-  - exec: 'self.auth = extract_headers(opts.auth)'
+  - exec: 'dict_args["auth_header"] = value + " |  AUTH OPTION TEST XD"'
 ```
 
 
-so let's describe this values
-
 ```
-NAME:
-   - option: '-o' # command line option name
-   - type: string # your option value need to be string or integer
-   - save_content: # your option require a values | true = -o hello  > NAME = hello | false = -o hello > NAME = hello
-   - help: 'HELP' # option help message
-   - default: 'TEST' # Default option value
-   - exec: 'self.NAME = opts.NAME' # also you can add this values to functions 
-```
-
-
-```$ ./scant3r.py -h 
+$ ./scant3r.py -h 
 
 Options:
-  -h | show help menu and exit
-  -o | add auth header
+  -a, --auth-option | add auth header
    ... | ...
 
 ```
 
 ```
 
-$ ./scant3r.py -o 'man: LOL' -m test
+$ echo http://google.com | ./scant3r.py -o 'man: LOL' -m test
 
    ____              __  ____
   / __/______ ____  / /_|_  /____
@@ -64,8 +53,56 @@ $ ./scant3r.py -o 'man: LOL' -m test
 [!] Coded by : Khaled Nassar @knassar702
 [!] Version : 0.7#Beta
     	
-Modules Loaded :> 1
-Hello , for testing 
+Your Options:  {'urls': ['http://google.com'],'auth': "man: LOL | AUTH OPTION TEST XD",.....]
+```
 
-Your Options:  {'urls': ['http://google.com'],'auth': {'man': 'LOL'},.....]
+congrats you add new option for your module but you need to put the input in function 
+if you have new option you can add it in `core/libs/all/data.py` and import it in `core/libs/all/args.py` 
+
+for example 
+
+```python
+# core/libs/all/data.py
+def auth_header(txt: string) -> dict:
+    header_name = txt.split(':')[0]
+    header_value = txt.split(':')[1]
+    return {header_name:header_value} 
+```
+
+```python
+# core/libs/all/args.py
+
+from .data import auth_header
+```
+
+```yaml
+auth:
+  - option: 
+        - '-a'
+        - '--auth-option'
+  - type: string
+  - save_content: true
+  - help: Add auth header
+  - default: ''
+  - exec: 'dict_args["auth_header"] = auth_header(value)'
+```
+
+
+
+
+
+```
+
+$ echo http://google.com | ./scant3r.py -o 'man: LOL' -m test
+
+   ____              __  ____
+  / __/______ ____  / /_|_  /____
+ _\ \/ __/ _ `/ _ \/ __//_ </ __/
+/___/\__/\_,_/_//_/\__/____/_/
+
+
+[!] Coded by : Khaled Nassar @knassar702
+[!] Version : 0.7#Beta
+    	
+Your Options:  {'urls': ['http://google.com'],'auth': {"man": "LOL"},.....]
 ```

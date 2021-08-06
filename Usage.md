@@ -1,3 +1,5 @@
+all options we will discabe here written in `conf/opts.ya
+
 * Normal
 ```bash
 echo yourtarget.com | ./scant3r.py -m module,module2

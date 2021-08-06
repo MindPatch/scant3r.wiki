@@ -1,6 +1,6 @@
 logos folder
 ```
-core/settings/logo/
+conf
 ├── logo
 │   ├── 1.txt
 │   └── 2.txt
@@ -37,10 +37,10 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 ### add you logo
 ```
-knassar702@OurPc:~/myproject/scant3r ☭ $ core/settings/logo/3.txt
-knassar702@OurPc:~/myproject/scant3r ☭ $ figlet ScaNT3r > 3.txt
-knassar702@OurPc:~/myproject/scant3r ☭ $ mv 3.txt core/settings/logo/3.txt
-knassar702@OurPc:~/myproject/scant3r ☭ $  cat core/settings/logo/3.txt
+knassar702@OurPc:~/scant3r ☭ $ core/settings/logo/3.txt
+knassar702@OurPc:~/scant3r ☭ $ figlet ScaNT3r > 3.txt
+knassar702@OurPc:~/scant3r ☭ $ mv 3.txt core/settings/logo/3.txt
+knassar702@OurPc:~/scant3r ☭ $  cat core/settings/logo/3.txt
 
  ____            _   _ _____ _____      
 / ___|  ___ __ _| \ | |_   _|___ / _ __ 
@@ -49,7 +49,7 @@ knassar702@OurPc:~/myproject/scant3r ☭ $  cat core/settings/logo/3.txt
 |____/ \___\__,_|_| \_| |_| |____/|_|  
 
 
-knassar702@OurPc:~/myproject/scant3r ☭ $ # add your colors with {{}} (eg: {{red}})
+knassar702@OurPc:~/scant3r ☭ $ # add your colors with {{}} (eg: {{red}})
 
  ____            _   _ _____ _____      
 /{red} ___|  ___ __ _| \ | |_   _|___ / _ __ 

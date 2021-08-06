@@ -103,7 +103,9 @@ subenum:
 urls:
     gau: echo {url} | gau
 ```
-```
+
+in background
+```yaml
 New thread -> google.com
     COMMANDS :>
         RUN FIRST

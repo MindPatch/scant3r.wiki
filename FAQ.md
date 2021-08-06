@@ -1,4 +1,5 @@
 
+
 * Scant3r support DOM XSS ?
 no current version of scant3r dose not support DOM XSS
 
@@ -14,3 +15,9 @@ for write module you need two things (the idea and the time) , we have the idea 
 
 * if i have any error what shloud i do ?
 open an issue on https://github.com/knassar702/scant3r/issues
+
+* whereis scant3r api ?
+scant3r api has been removed because its useless and heavy we can add it in feauter with NIM langauge with more featurse
+
+
+

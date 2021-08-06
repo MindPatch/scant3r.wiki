@@ -1,3 +1,5 @@
+sometimes you xss payload dosent work in your path but works in admin pages 
+
 To find blind XSS vulnerability you need to inject your payload to `headers/parameters name & values` so scant3r support
 
 ## Parameters

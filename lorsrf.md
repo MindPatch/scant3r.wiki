@@ -56,7 +56,8 @@ $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --hos
 ```
 
 ### Demo
-https://user-images.githubusercontent.com/59060246/128050994-17f46934-6604-4430-bece-f60b0700b6be.mp4
+
+https://user-images.githubusercontent.com/45688522/128533776-fdbb0ba1-aab7-46ae-8b9d-126ce3433508.mp4
 
 ### Wordlists
 

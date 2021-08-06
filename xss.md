@@ -6,7 +6,7 @@ scant3r xss modules
 `xss_param`: for inject xss payload in paramter name (eg: `?test<PAYLOAD>=1`)
 also you can add you xsshunter host into scant3r with `-b` option
 
-normal xss wordlists: `wordlists/txt/xss.txt`
+normal xss wordlists: `wordlists/txt/xss.txt` <br>
 blind xss wordlists: `wordlists/txt/bxss.txt`
 
 

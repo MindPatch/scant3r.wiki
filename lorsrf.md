@@ -20,6 +20,7 @@ def index():
         # if url parameter in url try to send a http request
         url = request.args.get('url')
         try:
+            # send a http request
             requests.get(url)
         except:
             # if the request field send a report for corp log
@@ -56,7 +57,6 @@ $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --hos
 
 ### Demo
 ![video](https://user-images.githubusercontent.com/45688522/128533776-fdbb0ba1-aab7-46ae-8b9d-126ce3433508.mp4)
-
 
 ### Wordlists
 

@@ -11,7 +11,6 @@ this a quike describa about file & functions job
 * **core/libs/all/module_loader.py** - load all users modules and run them in single thread
 * **core/libs/all/logo.py** - read `conf/logo/*.txt` and replace `{colors}` with colors value from `core/libs/all/colors.py`
 * **core/libs/all/show_msg.py** - this moudle for display the output of modules just add the name of output and request var , and add your info with more args in function after that show_msg will save the output in `log/{TARGET}/log.txt`
-* **core/api/api.py** - the api of scant3r , the idea when scant3r api start will parse all modules files and try to get api.py file if the file there will give the module a id for scan
 
 ## Configs
 * `conf/opts.yaml` - all scant3r options
@@ -48,23 +47,13 @@ section:
       bla bla
 ```
 
-* `conf/api.yaml` - api options : (host,token,limits,port etc..)
-
-```yaml
-host: '0.0.0.0' # host
-debug: false # debug mode ?
-port: 6030 # port 
-token: $RANDOM$ # $RANDOM$ = generate random value
-check_token: true # check for tokens parameter
-limits: # requests limit
-  - 200 per day
-  - 50 per hour
-```
-
-
 
 ### write your own scant3r module
-when writing your own python script you need to learn to adjust threading,option parser and fixing connection errors etc.. in scant3r all you have to do is to write main function and scant3r will organize all issues (threads,errors,etc..) you will find some functions that'll help you to write a greate module 😃
+when writing your own python script you need to learn to adjust
+threading,option parser and fixing connection errors etc.. in scant3r all you
+have to do is to write main function and scant3r will organize all issues
+(threads,errors,etc..) you will find some functions that'll help you to write a
+greate module 😃
 
 ***
 
@@ -118,6 +107,7 @@ to fetch option just add `opts['OPTION']` for example `opts['url']`
 | insert_to_params | add parameters to url |`insert_to_params('http://php.net/?test=1','man=1') > http://php.net/?test=1&hi=3` |
 | dump_request | dump http request | `dump_request(r) # r = requests module`
 | dump_response | dump http response | `dump_response(r) # r = requests module`
+
 
 
 

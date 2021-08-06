@@ -1,8 +1,6 @@
-
-for sure scant3r works on modules written in python, but you can run your tools/scripts with scant3r options
+exec module made for run another tools inside scant3r with user options for example you have a simple tool for parsing js files urls but you need to add cookies and headers of your target in this tool
 
 for example i want to send http request from curl with scant3r options
-
 we'll learn how to add this inside scant3r
 
 
@@ -10,9 +8,7 @@ we'll learn how to add this inside scant3r
 ### Steps
 
 * Create new folder for your script in this path `modules/scripts/SCRIPT_NAME` 
-
 * Write `run.yaml` file and add what the command of your module
-
 ```yaml
 # SCPATH = modules/MODULE_NAME/
 
@@ -37,3 +33,9 @@ match: hackerman
 |   └── run.yaml 
 ```
 
+
+### run
+
+```bash
+$ echo "http://php.net" | ./scant3r.py -m curl_test
+```

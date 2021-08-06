@@ -1,6 +1,6 @@
 
 
-while doing bug bounty hunting you need to check for JS files to find secrets varibales (API keys, ssh keys, etc ..) 
+while doing bug bounty hunting you need to check for JS files for find secrets varibales (API keys, ssh keys, etc ..) 
 
 **why ?**
 
@@ -83,3 +83,4 @@ const key = "810248214218491284091841209"
 
 ### Module like this ?
 `cve` module has something like secrest but with YAML Template
+

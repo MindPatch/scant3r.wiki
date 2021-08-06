@@ -1,4 +1,8 @@
-while doing bug bounty hunting, you need to automate your work by running your recon tools from bash script but bash is not useful if you need many tasks like subdomains-enum and get urls etc .., you need to wait for every domain to finish his work, in scant3r you can run multi-tools on more than one domain for make recon proess faster by run `exec` module 
+while doing bug bounty hunting, you need to automate your work by running your
+recon tools from bash script but bash is not useful if you need many tasks like
+subdomains-enum and get urls etc .., you need to wait for every domain to
+finish his work, in scant3r you can run multi-tools on more than one domain for
+make recon proess faster by run `exec` module 
 
 
 

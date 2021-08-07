@@ -72,7 +72,7 @@ def main(opts,http):
     alert_bug("EXAMPLE MODULE",request,var="value",new_var="new value")
 ```
 * example : CVE-2019-20141.py
-```
+```python
 #!/usr/bin/env python3
 from urllib.parse import urljoin
 from core.libs import alert_bug

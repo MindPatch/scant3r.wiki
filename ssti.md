@@ -19,7 +19,7 @@ app.run(port=3060)
 ```
 
 simple command
-```
+```bash
 $ echo "http://localhost:6030/?name=khaled" | ./scant3r.py -m ssti
 
    ____              __  ____

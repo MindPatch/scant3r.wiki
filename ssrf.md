@@ -1,4 +1,5 @@
-this module made for scanning ssrf var 
+this module made for scan the target from ssrf
+
 
 simple command
 ```bash

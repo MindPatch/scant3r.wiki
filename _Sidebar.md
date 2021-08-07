@@ -12,8 +12,5 @@
     * [reflect](https://github.com/knassar702/scant3r/wikie/reflect)
     * [secrets](https://github.com/knassar702/scant3r/wiki/secrets)
 * Developers
-    * [Core Libs](https://github.com/knassar702/scant3r/wiki/corelibs)
-    * [Build new modules](https://github.com/knassar702/scant3r/wiki/module)
-    * [Write new functions](https://github.com/knassar702/scant3r/wiki/func)
-    * [Our developing plan](https://github.com/knassar702/scant3r/wiki/dev)
+    * [Core Libs](https://github.com/knassar702/scant3r/wiki/for-developers)
 

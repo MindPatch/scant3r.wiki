@@ -38,6 +38,9 @@ Content-Type: text/html
 wordlist: `modules/python/ssrf/payloads.yaml`
 
 ```yaml
+# PAYLOAD:
+#    - text: "FIND THIS TEXT"
+#    - regex: true # User REGEX OR NOT
 'http://burpcollaborator.net/': 
     - text: 'Burp Collaborator Server'
     - regex: false

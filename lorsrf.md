@@ -1,5 +1,5 @@
 in your pentesting process you need to guess for http parameter with multi
-methods and content-types , there some awsome tools like
+methods and content-types ,  you can use some awesome tools like
 [ParamPamPam](https://github.com/Bo0oM/ParamPamPam) or
 [Arjun](https://github.com/s0md3v/Arjun) but in scant3r we've build another
 module for do something like these tools but for find Blind SSRF parameters that dosent change response body/header
@@ -32,7 +32,7 @@ if __name__ == '__main__':
     app.run() # run the server
 ```
 
-if you tried somethig like ParamPamPam or arjun it will not find this paramter but with scant3r you can add you host (like burpcall) and run it and scant3r will start add your host with parameter name to url parameters and request body and scan the parameters with another modules like (xss,ssrf,ssti etc..) for find more bugs :D
+if you tried something like ParamPamPam or arjun it will not find this parameter but with scant3r you can add you host (like burpcall) and run it and scant3r will start add your host with parameter name to url parameters and request body and scan the parameters with another modules like (xss,ssrf,ssti etc..) for find more bugs :D
 
 you can start with this command 
 ```

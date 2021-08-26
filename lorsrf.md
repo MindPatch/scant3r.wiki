@@ -62,3 +62,7 @@ https://user-images.githubusercontent.com/45688522/128533776-fdbb0ba1-aab7-46ae-
 ### Wordlists
 
 you can find parameters wordlist in `wordlists/txt/ssrf_parameters.txt`
+
+
+### Tips
+if you dont have a OOB host you can use [OAST](https://www.zaproxy.org/blog/2021-08-23-oast-with-owasp-zap/) Add-on in [zaproxy](https://zaproxy.com)

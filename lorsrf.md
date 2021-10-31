@@ -49,7 +49,7 @@ $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --met
 ```
 you can use `-R` option for generate random user agents
 ```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --method POST,GET,PUT,DELETE -R
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --method PUT,POST,DELETE -R
 ```
 
 ### Demo

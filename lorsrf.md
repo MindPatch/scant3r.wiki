@@ -42,10 +42,7 @@ or if you need json request
 ```
 $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --json
 ```
-or use both content-types
-```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf
-```
+
 need more http methods ?
 ```
 $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --method POST,GET,PUT,DELETE

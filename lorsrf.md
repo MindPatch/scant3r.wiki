@@ -1,7 +1,7 @@
 in your pentesting process you need to guess for http parameter with multi
 methods and content-types ,  you can use some awesome tools like
 [ParamPamPam](https://github.com/Bo0oM/ParamPamPam) or
-[Arjun](https://github.com/s0md3v/Arjun) but in scant3r we've build another
+[Arjun](https://github.com/s0md3v/Arjun) but in scant3r we build another
 module for do something like these tools but for find Blind SSRF parameters that dosent change response body/header
 for example 
 ```python

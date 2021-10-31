@@ -32,27 +32,27 @@ if __name__ == '__main__':
     app.run() # run the server
 ```
 
-if you tried something like ParamPamPam or arjun it will not find this parameter but with scant3r you can add you host (like burpcall) and run it and scant3r will start add your host with parameter name to url parameters and request body and scan the parameters with another modules like (xss,ssrf,ssti etc..) for find more bugs :D
+if you tried something like ParamPamPam or arjun it will not find this parameter but with scant3r , you can run it and scant3r will start add OOB host with parameter name to url parameters and request body and scan the parameters with another modules like (xss,ssrf,ssti etc..) for find more bugs :D
 
 you can start with this command 
 ```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --host http://youtburpcall.org
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf
 ```
 or if you need json request
 ```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --host http://youtburpcall.org -c json
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --json
 ```
 or use both content-types
 ```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --host http://youtburpcall.org -c json,plane
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf
 ```
 need more http methods ?
 ```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --host http://youtburpcall.org -c json,plane --method POST,GET,PUT,DELETE
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --method POST,GET,PUT,DELETE
 ```
 you can use `-R` option for generate random user agents
 ```
-$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --host http://youtburpcall.org -c json,plane --method POST,GET,PUT,DELETE -R
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --method POST,GET,PUT,DELETE -R
 ```
 
 ### Demo

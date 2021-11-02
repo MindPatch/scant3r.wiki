@@ -59,8 +59,7 @@ $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf -x 'h
 payload : http://file.yourhost.com/v0.1/api/sender
 ```
 ### Demo
-
-https://user-images.githubusercontent.com/45688522/128533776-fdbb0ba1-aab7-46ae-8b9d-126ce3433508.mp4
+* https://twitter.com/knassar702/status/1455353043827007491
 
 ### Wordlists
 

